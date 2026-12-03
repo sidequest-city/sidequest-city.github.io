@@ -348,7 +348,10 @@ const avatarComplete42=checkin;checkin=function(){const i=selected,was=state.don
 
 // V4.3: group existing buttons without replacing their handlers; export the visible puzzle board.
 const render43prev=render;
-render=function(){render43prev();const p=$('content');if(!p||!['completion27','puzzle'].includes(view))return;
+render=function(){render43prev();const p=$('content');if(!p)return;
+// Restore the actual earned stamp in the puzzle summary, using the existing asset and date.
+if(view==='puzzle'&&complete26()){const r=p.querySelector('.reward');if(r){r.innerHTML=stamp26()+`<p>✦ SEONGSU EXPLORER</p>`;}}
+if(!['completion27','puzzle'].includes(view))return;
 const direct=[...p.children].filter(n=>n.tagName==='BUTTON');if(!direct.length)return;
 const handler=b=>b.getAttribute('onclick')||'';
 function group43(buttons,label,wide=false){if(!buttons.length)return;const div=document.createElement('div');div.className='actions43';if(label){const h=document.createElement('h4');h.textContent=label;div.append(h)}for(const b of buttons){if(wide||b.textContent.trim().length>24)b.classList.add('wide43');div.append(b)}p.append(div)}
